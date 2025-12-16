@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: medical-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: test123
+      POSTGRES_DB: medical_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=ru_RU.UTF-8"
+    volumes:
+      - ./scripts/init_fixed.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - medical-network
+
+  webapp:
+    build: .
+    container_name: medical-webapp
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Используем имя сервиса postgres в качестве хоста
+      DATABASE_URL: postgresql://medical_user:secure_password_123@postgres:5432/medical_db
+    networks:
+      - medical-network
+    volumes:
+      - ./uploads:/app/uploads  # Монтируем папку для загрузок
+
+networks:
+  medical-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

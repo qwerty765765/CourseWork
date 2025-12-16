@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Медицинская система</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+        .welcome-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            width: 200px;
+        }
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        .instructions {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-box">
+        <h1>🏥 Медицинская система</h1>
+        <p>Добро пожаловать в систему управления медицинскими записями.</p>
+        
+        <div style="margin: 30px 0;">
+            <a href="/login.html" class="btn">Вход в систему</a><br>
+            <a href="/register.html" class="btn btn-secondary">Регистрация</a>
+        </div>
+        
+        <div class="instructions">
+            <strong>Как начать:</strong><br>
+            1. Зарегистрируйтесь как врач<br>
+            2. Войдите в систему<br>
+            3. Начните работу с пациентами
+        </div>
+    </div>
+
+    <script>
+        // Проверяем, есть ли сообщение об успешной регистрации
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('registered') === 'success') {
+            alert('Регистрация успешна! Теперь войдите в систему.');
+        }
+    </script>
+</body>
+</html>
+
